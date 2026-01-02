@@ -1,6 +1,10 @@
 # Productivity Timer
 
+[![CI](https://github.com/neilsmahajan/productivity-timer/actions/workflows/ci.yml/badge.svg)](https://github.com/neilsmahajan/productivity-timer/actions/workflows/ci.yml)
+
 A productivity timer application built with Go, Gin, HTMX, Alpine.js, Templ, and MongoDB with OAuth authentication.
+
+**🚀 Live Demo:** [timer.neilsmahajan.com](https://timer.neilsmahajan.com/)
 
 ## Features
 
@@ -98,6 +102,21 @@ make swagger
 - `make swagger` - Generate Swagger documentation
 - `make swagger-install` - Install swag CLI tool
 - `make clean` - Clean build artifacts
+
+## Deployment
+
+This application is deployed on [Railway](https://railway.app/) with continuous deployment from the `main` branch.
+
+- **Live URL:** [timer.neilsmahajan.com](https://timer.neilsmahajan.com/)
+- **CI/CD:** GitHub Actions (lint, test, build, security scan)
+
+## Author
+
+**Neil Mahajan**
+
+- Website: [neilsmahajan.com](https://neilsmahajan.com)
+- Links: [links.neilsmahajan.com](https://links.neilsmahajan.com/)
+- GitHub: [@neilsmahajan](https://github.com/neilsmahajan)
 
 ## License
 
