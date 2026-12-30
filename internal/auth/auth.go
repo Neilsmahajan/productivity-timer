@@ -52,14 +52,39 @@ func NewAuth() Service {
 	return &service{}
 }
 
+// sessionUser is the part of goth.User kept in the session cookie.
+type sessionUser struct {
+	Provider  string
+	Email     string
+	Name      string
+	FirstName string
+	LastName  string
+	NickName  string
+	UserID    string
+	AvatarURL string
+}
+
 func (s *service) StoreUserInSession(w http.ResponseWriter, r *http.Request, user *goth.User) error {
 	session, err := gothic.Store.Get(r, "user-session")
 	if err != nil {
 		return err
 	}
 
-	// Store the marshaled user data
-	userJSON, err := json.Marshal(user)
+	// Store only the profile fields the app reads. The provider's access,
+	// refresh and ID tokens stay out of the cookie: the cookie store signs
+	// its contents but does not encrypt them, and nothing here calls Google
+	// again after sign-in. The keys match goth.User, so GetUserFromSession
+	// reads both these and older sessions.
+	userJSON, err := json.Marshal(sessionUser{
+		Provider:  user.Provider,
+		Email:     user.Email,
+		Name:      user.Name,
+		FirstName: user.FirstName,
+		LastName:  user.LastName,
+		NickName:  user.NickName,
+		UserID:    user.UserID,
+		AvatarURL: user.AvatarURL,
+	})
 	if err != nil {
 		return err
 	}
